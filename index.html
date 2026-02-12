@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vectra | Your Calm Money Friend</title>
+    <meta name="description" content="Quietly watch your spending and find peace with your money.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div id="app">
+        <!-- Direct Login Screen -->
+        <section id="login-screen" class="screen fade-in">
+            <div class="auth-header">
+                <h1>Vectra Login</h1>
+                <p>Enter your details to sign in.</p>
+            </div>
+            <div class="auth-box glass">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" placeholder="••••••••">
+                        <button type="button" class="password-toggle-btn" id="toggle-login-password">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                    <div style="text-align: right; margin-top: 8px;">
+                        <a href="#" id="forgot-password-link"
+                            style="font-size: 0.85rem; color: var(--accent-primary); text-decoration: none;">Forgot
+                            Password?</a>
+                    </div>
+                </div>
+                <button class="btn-primary" id="login-submit-btn">Login</button>
+
+                <div class="auth-toggle">
+                    <span>Don't have an account?</span>
+                    <a href="#" id="go-to-signup-choice">Create a new account</a>
+                </div>
+
+                <p class="trust-note">🛡️ No bank login, no PINs, no passwords.</p>
+            </div>
+        </section>
+
+        <!-- Signup Choice Screen -->
+        <section id="signup-choice-screen" class="screen hidden">
+            <div class="auth-header">
+                <h1>Join Vectra</h1>
+                <p>Choose how you'd like to sign up.</p>
+            </div>
+            <div class="auth-box glass">
+                <div class="auth-buttons">
+                    <button class="auth-btn google" id="google-signup-btn">
+                        <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="20" alt="G">
+                        Continue with Google
+                    </button>
+                    <button class="auth-btn glass" id="email-signup-choice-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        Continue with Email
+                    </button>
+                </div>
+
+                <div class="auth-toggle">
+                    <span>Already have an account?</span>
+                    <a href="#" id="go-to-login">Login</a>
+                </div>
+
+                <p class="trust-note">🛡️ Your privacy is our priority.</p>
+            </div>
+        </section>
+
+        <!-- Email Signup Screen -->
+        <section id="email-signup-screen" class="screen hidden">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Finalize your profile to start tracking.</p>
+            </div>
+            <div class="auth-box glass">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="signup-password" placeholder="••••••••">
+                        <button type="button" class="password-toggle-btn" id="toggle-signup-password">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-primary" id="signup-submit-btn">Create Account</button>
+                <a href="#" class="back-link" id="email-signup-back-link">← Choose another method</a>
+            </div>
+        </section>
+
+        <!-- OTP Screen -->
+        <section id="otp-screen" class="screen hidden">
+            <div class="auth-header">
+                <h1>Verify Phone</h1>
+                <p>We've sent a 6-digit code to you.</p>
+            </div>
+            <div class="otp-container">
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input" data-index="0">
+                    <input type="text" maxlength="1" class="otp-input" data-index="1">
+                    <input type="text" maxlength="1" class="otp-input" data-index="2">
+                    <input type="text" maxlength="1" class="otp-input" data-index="3">
+                    <input type="text" maxlength="1" class="otp-input" data-index="4">
+                    <input type="text" maxlength="1" class="otp-input" data-index="5">
+                </div>
+                <p class="resend-timer">Resend code in <span id="timer-sec">30</span>s</p>
+                <button class="btn-primary hidden" id="verify-otp-btn">Verify & Continue</button>
+            </div>
+        </section>
+
+        <!-- Onboarding Screen -->
+        <section id="onboarding-screen" class="screen hidden">
+            <div class="auth-box glass">
+                <!-- Step 1: Identity -->
+                <div id="onboarding-step-1" class="onboarding-step">
+                    <div class="auth-header" style="padding-top: 0;">
+                        <h1>Tell us about you</h1>
+                        <p>Let's personalize your Vectra experience.</p>
+                    </div>
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" id="ob-name" placeholder="Sahithi">
+                    </div>
+                    <div class="input-group">
+                        <label>Occupation</label>
+                        <select id="ob-occupation" class="glass-select">
+                            <option value="student">Student</option>
+                            <option value="employee">Employee</option>
+                            <option value="self-employed">Self-Employed</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="ob-next-1">Continue</button>
+                </div>
+
+                <!-- Step 2: Financials -->
+                <div id="onboarding-step-2" class="onboarding-step hidden">
+                    <div class="auth-header" style="padding-top: 0;">
+                        <h1>Your Budget</h1>
+                        <p>We'll adapt to your local economy.</p>
+                    </div>
+                    <div class="input-group">
+                        <label>Country</label>
+                        <select id="ob-country" class="glass-select">
+                            <option value="IN">India</option>
+                            <option value="US">USA</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="EU">Europe</option>
+                            <option value="AE">UAE</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label id="income-label">Monthly Income (₹)</label>
+                        <input type="number" id="ob-income" placeholder="50000">
+                    </div>
+                    <div class="input-group">
+                        <label id="expense-label">Monthly Expense Limit (₹)</label>
+                        <input type="number" id="ob-limit" placeholder="30000">
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="auth-btn glass" id="ob-back-2" style="flex:1;">Back</button>
+                        <button class="btn-primary" id="ob-next-2" style="flex:2;">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Mindset -->
+                <div id="onboarding-step-3" class="onboarding-step hidden">
+                    <div class="auth-header" style="padding-top: 0;">
+                        <h1>Your Mindset</h1>
+                        <p>Choose your goal and Vectra persona.</p>
+                    </div>
+
+                    <label class="section-label">Financial Goal</label>
+                    <div class="choice-grid">
+                        <button class="choice-card glass active" data-goal="save">Save More</button>
+                        <button class="choice-card glass" data-goal="reduce">Reduce Spend</button>
+                        <button class="choice-card glass" data-goal="emergency">Build Buffer</button>
+                        <button class="choice-card glass" data-goal="other">Other</button>
+                    </div>
+
+                    <label class="section-label" style="margin-top:20px;">Vectra Persona</label>
+                    <div class="persona-list">
+                        <div class="persona-card glass active" data-persona="strict">
+                            <div class="persona-icon">🛡️</div>
+                            <div class="persona-info">
+                                <h6>Strict Guardian</h6>
+                                <p>Hard limits, no excuses.</p>
+                            </div>
+                        </div>
+                        <div class="persona-card glass" data-persona="balanced">
+                            <div class="persona-icon">⚖️</div>
+                            <div class="persona-info">
+                                <h6>Balanced Guide</h6>
+                                <p>Gentle nudges, logic first.</p>
+                            </div>
+                        </div>
+                        <div class="persona-card glass" data-persona="friendly">
+                            <div class="persona-icon">☕</div>
+                            <div class="persona-info">
+                                <h6>Friendly Mentor</h6>
+                                <p>Encouraging & supportive.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top:20px;">
+                        <button class="auth-btn glass" id="ob-back-3" style="flex:1;">Back</button>
+                        <button class="btn-primary" id="ob-next-3" style="flex:2;">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Permissions -->
+                <div id="onboarding-step-4" class="onboarding-step hidden text-center">
+                    <div class="auth-header" style="padding-top: 0;">
+                        <h1>Zero-Effort Tracking</h1>
+                        <p>Vectra can automatically track your spending by reading bank SMS.</p>
+                    </div>
+
+                    <div class="permission-illustration">
+                        <div class="sms-blob glass">
+                            <span class="blob-icon">💬</span>
+                            <div class="blob-text">
+                                <strong>HDFC Bank</strong>
+                                <small>Spent ₹450 at Starbucks...</small>
+                            </div>
+                        </div>
+                        <div class="arrow-down">↓</div>
+                        <div class="vectra-blob glass">
+                            <span class="blob-icon">🛡️</span>
+                            <strong>Captured by Vectra</strong>
+                        </div>
+                    </div>
+
+                    <div class="permission-desc">
+                        <p>To enable this, we need permission to access your <strong>Android SMS</strong>.</p>
+                        <ul class="permission-bullets">
+                            <li>✅ Reads only Payment/Bank SMS</li>
+                            <li>❌ Never reads personal chats</li>
+                            <li>🔒 All data stays on your phone</li>
+                        </ul>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:10px; margin-top:30px;">
+                        <button class="btn-primary" id="ob-allow-sms">Allow SMS Access</button>
+                        <button class="auth-btn glass" id="ob-skip-sms">I'll enter manually</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen hidden">
+            <div class="welcome-content">
+                <div class="guardian-icon">🛡️</div>
+                <h1>Welcome to Vectra</h1>
+                <p>I'm your AI money guardian. I'll watch your spending quietly and help you find peace with your money.
+                </p>
+                <button class="btn-primary" id="get-started-btn">Get Started</button>
+            </div>
+        </section>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard-screen" class="screen hidden">
+            <!-- View: Home -->
+            <div id="view-home" class="dashboard-view active-view">
+                <header>
+                    <div class="profile-bar">
+                        <div class="user-greeting">
+                            <p id="current-date">October 24</p>
+                            <h1>Hey, <span id="user-name-display">Sahithi</span>! <span id="pro-badge"
+                                    class="badge-pro hidden">PRO</span></h1>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <button class="icon-btn glass" id="theme-toggle-btn" title="Toggle Theme">🌙</button>
+                            <button class="icon-btn glass" onclick="switchDashboardView('settings')"
+                                title="Settings">⚙️</button>
+                            <div class="profile-icon glass">👤</div>
+                        </div>
+                    </div>
+                </header>
+
+                <main>
+                    <!-- Daily Wisdom -->
+                    <div id="daily-wisdom-card" class="glass fade-in"
+                        style="margin-bottom: 20px; padding: 16px; border-left: 4px solid var(--accent-secondary); display: none;">
+                        <p id="daily-quote" style="font-style: italic; font-size: 0.9rem; color: var(--text-main);">
+                            Loading wisdom...</p>
+                    </div>
+
+                    <!-- Financial Health Score Card -->
+                    <div class="glass"
+                        style="padding: 20px; border-radius: 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 20px;">
+                        <div style="flex: 1;">
+                            <span
+                                style="display: block; font-size: 0.875rem; color: var(--text-dim); margin-bottom: 4px;">Financial
+                                Health Score</span>
+                            <div style="display: flex; align-items: baseline; gap: 8px;">
+                                <span id="health-score-val"
+                                    style="font-size: 3rem; font-weight: 800; color: var(--text-main);">--</span>
+                                <span id="health-score-text"
+                                    style="font-size: 1.125rem; font-weight: 500; color: var(--accent-green);">Good</span>
+                            </div>
+                            <span id="health-score-desc"
+                                style="font-size: 0.8125rem; color: var(--text-dim); display: block; margin-top: 4px;">Calculating...</span>
+                            <div
+                                style="margin-top: 12px; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+                                <div id="health-bar-fill"
+                                    style="height: 100%; width: 0%; background: var(--accent-primary); border-radius: 3px; transition: width 1s ease;">
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            style="position: relative; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.1); border-radius: 50%;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="M9 12l2 2 4-4" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="main-card glass">
+                        <div class="balance-label">Remaining Balance</div>
+                        <div class="balance-amount" id="balance-display">₹4,250.00</div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Days Left</span>
+                                <span class="stat-val" id="days-left">08</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Safe/Day</span>
+                                <span class="stat-val" id="safe-to-spend">₹450</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-section" id="chart-container">
+                        <div class="chart-header">
+                            <h2 class="section-title" style="margin: 0;">Weekly Spend</h2>
+                            <span class="chart-summary">Last 7 days</span>
+                        </div>
+                        <div class="chart-bars" id="weekly-chart"></div>
+                    </div>
+
+                    <!-- Budget & Spent Widgets -->
+                    <div class="stats-row" style="display: flex; gap: 12px; padding: 0 20px; margin-bottom: 20px;">
+                        <div class="stat-card glass" style="flex: 1; padding: 16px; border-radius: 16px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <div
+                                    style="background: rgba(16, 185, 129, 0.1); color: var(--accent-green); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    💰</div>
+                                <span style="font-size: 0.875rem; color: var(--text-dim);">Budget</span>
+                            </div>
+                            <div id="widget-budget-val" style="font-size: 1.5rem; font-weight: 700;">₹0</div>
+                            <span style="font-size: 0.75rem; color: var(--text-dim);">This month</span>
+                        </div>
+                        <div class="stat-card glass" style="flex: 1; padding: 16px; border-radius: 16px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                                <div
+                                    style="background: rgba(245, 158, 11, 0.1); color: var(--accent-gold); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                    📉</div>
+                                <span style="font-size: 0.875rem; color: var(--text-dim);">Spent</span>
+                            </div>
+                            <div id="widget-spent-val" style="font-size: 1.5rem; font-weight: 700;">₹0</div>
+                            <span style="font-size: 0.75rem; color: var(--text-dim);">Total spent</span>
+                        </div>
+                    </div>
+
+                    <div id="insights-container"></div>
+                </main>
+            </div>
+
+            <!-- View: Activity -->
+            <div id="view-activity" class="dashboard-view hidden">
+                <header class="simple-header">
+                    <h1>Recent Activity</h1>
+                    <button class="text-btn" id="clear-feed-btn" style="float: right;">Clear All</button>
+                </header>
+                <main>
+                    <div class="feed" id="tx-feed" style="padding-bottom: 80px;"></div>
+                </main>
+            </div>
+
+            <!-- View: Spending -->
+            <div id="view-spending" class="dashboard-view hidden">
+                <header class="simple-header">
+                    <h1>Analysis</h1>
+                    <p>Where your money goes.</p>
+                </header>
+                <main>
+                    <!-- Time Filters -->
+                    <div class="time-filters glass">
+                        <button class="filter-btn active" onclick="setSpendingFilter('day')">Daily</button>
+                        <button class="filter-btn" onclick="setSpendingFilter('week')">Weekly</button>
+                        <button class="filter-btn" onclick="setSpendingFilter('month')">Monthly</button>
+                    </div>
+
+                    <div class="analysis-card glass">
+                        <div class="total-spend-label">Total Spent <span id="spend-period-label">This Month</span></div>
+                        <div class="total-spend-val" id="total-spent-display">₹0.00</div>
+                        <div class="trend-indicator" id="spend-trend">
+                            <span class="trend-arrow">↓</span>
+                            <span class="trend-val">12% vs last month</span>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Breakdown</h3>
+                    <div class="category-breakdown" id="cat-breakdown-list">
+                        <!-- Loaded by JS -->
+                    </div>
+                </main>
+            </div>
+
+            <!-- View: Goals -->
+            <div id="view-goals" class="dashboard-view hidden">
+                <header class="simple-header">
+                    <h1>Your Goals</h1>
+                    <p>Building your future.</p>
+                </header>
+                <main>
+                    <div id="goals-list" style="padding-bottom: 80px;">
+                        <!-- Goals loaded by JS -->
+                    </div>
+
+                    <button class="fab-btn" id="add-goal-fab"
+                        style="bottom: 100px; left: 50%; transform: translateX(-50%); width: 140px; border-radius: 20px; font-size: 1rem; font-weight: 600;">+
+                        New Goal</button>
+                </main>
+            </div>
+
+            <!-- New Goal Modal -->
+            <div id="new-goal-modal" class="modal hidden">
+                <div class="modal-content glass fade-in">
+                    <h3>New Goal</h3>
+                    <div class="input-group">
+                        <label>Goal Name</label>
+                        <input type="text" id="goal-name-input" placeholder="e.g. New Laptop">
+                    </div>
+                    <div class="input-group">
+                        <label>Target Amount</label>
+                        <input type="number" id="goal-target-input" placeholder="50000">
+                    </div>
+                    <div class="input-group">
+                        <label>Icon</label>
+                        <div class="emoji-picker" id="goal-icon-picker">
+                            <button class="emoji-opt active">🏖️</button>
+                            <button class="emoji-opt">📱</button>
+                            <button class="emoji-opt">🚗</button>
+                            <button class="emoji-opt">🏠</button>
+                            <button class="emoji-opt">🎓</button>
+                            <button class="emoji-opt">💍</button>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="auth-btn glass" id="cancel-goal-btn">Cancel</button>
+                        <button class="btn-primary" id="save-goal-btn">Create Goal</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Budget -->
+            <div id="view-budget" class="dashboard-view hidden">
+                <header class="simple-header">
+                    <h1>Control</h1>
+                    <p>Set your boundaries.</p>
+                </header>
+                <main id="budget-sliders">
+                    <!-- Dynamic Sliders -->
+                </main>
+            </div>
+
+            <!-- View: Learn / AI Chat -->
+            <div id="view-learn" class="dashboard-view hidden"
+                style="height: 100vh; display: flex; flex-direction: column;">
+                <header class="simple-header" style="flex-shrink: 0;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div
+                            style="width: 40px; height: 40px; background: linear-gradient(135deg, #6366f1, #a855f7); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            ✨</div>
+                        <div>
+                            <h1 style="font-size: 1.5rem; margin: 0;">Vectra AI</h1>
+                            <p style="margin: 0; font-size: 0.75rem; color: var(--accent-green);">● Online</p>
+                        </div>
+                    </div>
+                </header>
+
+                <main style="flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+                    <div id="chat-history" class="chat-container">
+                        <div class="chat-message ai">
+                            <div class="msg-bubble glass">
+                                Hello, Sahithi! 👋<br>I'm your personal financial assistant. Ask me about your budget,
+                                spending, or how to save more!
+                            </div>
+                            <span class="msg-time">Just now</span>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area glass">
+                        <input type="text" id="chat-input" placeholder="Ask anything..." autocomplete="off">
+                        <button id="send-chat-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </main>
+            </div>
+
+            <!-- View: Settings -->
+            <div id="view-settings" class="dashboard-view hidden">
+                <header class="simple-header">
+                    <h1>Settings</h1>
+                </header>
+                <main>
+                    <div class="settings-list">
+                        <div class="setting-item glass" id="edit-profile">
+                            <span>👤 Edit Profile</span>
+                            <span>→</span>
+                        </div>
+                        <div class="setting-item glass">
+                            <span>🌍 Currency & Country</span>
+                            <span id="settings-cur-val">₹ (India)</span>
+                        </div>
+                        <div class="setting-item glass">
+                            <div class="setting-info">
+                                <span>💬 SMS Auto-Tracking</span>
+                                <p style="font-size: 0.625rem; color: var(--text-dim); margin-top: 4px;">Capture bank
+                                    alerts automatically</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="sms-permission-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item glass" id="view-subscription-btn">
+                            <span>⭐ Subscription</span>
+                            <span id="settings-plan-val">Free Plan</span>
+                        </div>
+                        <div class="setting-item glass" id="logout-btn" style="color: var(--accent-red);">
+                            <span>🚪 Logout</span>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+            <!-- View: Subscription -->
+            <div id="view-subscription" class="dashboard-view hidden">
+                <header class="simple-header">
+                    <h1>Vectra Pro</h1>
+                    <p>Intelligence + prevention.</p>
+                </header>
+                <main style="padding-bottom: 100px;">
+
+                    <div id="plan-card" class="plan-card glass">
+                        <div class="plan-badge">CURRENT PLAN</div>
+                        <h2 id="plan-title">Vectra Free</h2>
+                        <div style="margin-top: 15px;">
+                            <h4
+                                style="color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">
+                                What you don't get 🚫</h4>
+                            <ul class="plan-features" style="opacity: 0.7;">
+                                <li>❌ No live spend warnings</li>
+                                <li>❌ No AI predictions</li>
+                                <li>❌ Limited insights</li>
+                                <li>❌ Only 30-day history</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="upgrade-section" class="upgrade-card glass fade-in" style="margin-top: 20px;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.5rem; margin-bottom: 5px;">Unlock AI Guardian 🧠</h3>
+                            <p style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 600;">Best for:
+                                Changing habits and reducing money stress.</p>
+                        </div>
+
+                        <div class="pricing-tabs">
+                            <div class="price-box active" onclick="selectPlan('monthly')">
+                                <span class="price-duration">Monthly</span>
+                                <span class="price-amt" id="price-display">₹89</span>
+                            </div>
+                        </div>
+
+                        <div class="features-list-pro" style="margin: 20px 0; text-align: left;">
+                            <ul style="list-style: none; padding: 0; display: grid; gap: 12px;">
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span>
+                                    <span><strong>Unlimited access to Vectra AI</strong><br><span
+                                            class="text-dim text-sm">Your personal money coach</span></span>
+                                </li>
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span> <span><strong>Deep
+                                            Spending Analysis</strong><br><span class="text-dim text-sm">Understand why
+                                            money is running out</span></span></li>
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span>
+                                    <span><strong>Exact Month-End Predictions</strong><br><span
+                                            class="text-dim text-sm">Know your future risk today</span></span>
+                                </li>
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span>
+                                    <span><strong>Advanced Habit Detection</strong><br><span
+                                            class="text-dim text-sm">Spot impulse buys instantly</span></span>
+                                </li>
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span>
+                                    <span><strong>Monthly Health Report</strong><br><span class="text-dim text-sm">Full
+                                            checkup of your finances</span></span>
+                                </li>
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span>
+                                    <span><strong>Unlimited Goals & Budget Alerts</strong></span>
+                                </li>
+                                <li style="display:flex; gap:10px; align-items:start;"><span>✅</span>
+                                    <span><strong>Downloadable Reports</strong><br><span class="text-dim text-sm">PDF /
+                                            CSV export supported</span></span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <blockquote
+                            style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px; font-style: italic; font-size: 0.85rem; margin-bottom: 20px; border-left: 3px solid var(--accent-primary);">
+                            "Upgrading gives you an AI that stops bad money decisions in real time."
+                        </blockquote>
+
+                        <button class="btn-primary" id="upgrade-confirm-btn"
+                            style="width: 100%; background: linear-gradient(135deg, #FFD700, #FFA500); color: black; font-weight: 800;"
+                            onclick="processUpgrade()">
+                            Unlock AI Guardian
+                        </button>
+                    </div>
+
+                    <div id="manage-pro-section" class="hidden glass" style="padding: 20px; text-align: center;">
+                        <h3 style="color: var(--accent-gold);">You are a Pro Member! 🌟</h3>
+                        <p style="margin: 10px 0; font-size: 0.9rem;">Your AI Guardian is active.</p>
+                        <div class="setting-item glass" style="margin-top: 20px;">
+                            <span>Renewal Date</span>
+                            <span>Oct 24, 2026</span>
+                        </div>
+                        <button class="text-btn" style="color: var(--accent-red); margin-top: 15px;">Cancel
+                            Subscription</button>
+                    </div>
+                </main>
+            </div>
+
+            <!-- Upgrade Modal Placeholder -->
+            <div id="upgrade-modal" class="modal hidden">
+                <div class="modal-content glass fade-in" style="text-align: center;">
+                    <span style="font-size: 3rem;">🚀</span>
+                    <h3>Limit Reached</h3>
+                    <p id="upgrade-reason">Upgrade to Vectra Pro for unlimited access to financial coaching.</p>
+                    <button class="btn-primary" style="width: 100%; margin: 15px 0;"
+                        onclick="switchDashboardView('subscription'); document.getElementById('upgrade-modal').classList.add('hidden')">View
+                        Plans</button>
+                    <button class="text-btn"
+                        onclick="document.getElementById('upgrade-modal').classList.add('hidden')">Maybe Later</button>
+                </div>
+            </div>
+    </div>
+
+    <!-- Global Actions -->
+    <button class="fab-btn" id="add-expense-btn">+</button>
+    <div id="manual-entry-modal" class="modal hidden">
+        <div class="modal-content glass fade-in">
+            <h3>New Expense</h3>
+            <div class="input-group">
+                <label>Amount</label>
+                <input type="number" id="manual-amount" placeholder="0.00">
+            </div>
+            <div class="input-group">
+                <label>Merchant / Note</label>
+                <input type="text" id="manual-merchant" placeholder="Groceries, Rent, etc.">
+            </div>
+            <div class="input-group">
+                <label>Category</label>
+                <select id="manual-category" class="glass-select">
+                    <option value="food">🍔 Food & Drinks</option>
+                    <option value="travel">🚕 Travel</option>
+                    <option value="shopping">🛍️ Shopping</option>
+                    <option value="subscription">📺 Subscription</option>
+                    <option value="other">📦 Other</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="auth-btn glass" id="close-modal-btn">Cancel</button>
+                <button class="btn-primary" id="save-manual-btn">Save</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div id="edit-profile-modal" class="modal hidden">
+        <div class="modal-content glass fade-in">
+            <h3>Edit Profile</h3>
+            <div class="input-group">
+                <label>Email (Signed In)</label>
+                <input type="email" id="edit-email" disabled style="opacity: 0.7; cursor: not-allowed;">
+            </div>
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="edit-name">
+            </div>
+            <div class="input-group">
+                <label>Occupation</label>
+                <select id="edit-occupation" class="glass-select">
+                    <option value="student">Student</option>
+                    <option value="employee">Employee</option>
+                    <option value="self-employed">Self-Employed</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Monthly Income</label>
+                <input type="number" id="edit-income">
+            </div>
+            <div class="modal-actions">
+                <button class="auth-btn glass" id="close-profile-btn">Cancel</button>
+                <button class="btn-primary" id="save-profile-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+    <button class="debug-fab" id="simulate-btn" title="Simulate SMS Pay">⚡</button>
+
+    <nav class="glass">
+        <a href="#" class="nav-item active" title="Home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" title="Activity">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span>Activity</span>
+        </a>
+        <a href="#" class="nav-item" title="Spending">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>Spending</span>
+        </a>
+        <a href="#" class="nav-item" title="Goals">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+            </svg>
+            <span>Goals</span>
+        </a>
+        <a href="#" class="nav-item" title="Budget">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            <span>Budget</span>
+        </a>
+    </nav>
+
+    <!-- Floating AI Assistant Button -->
+    <button class="fab-btn ai-fab" id="ai-assistant-btn" onclick="switchDashboardView('learn')">
+        ✨
+    </button>
+
+    <!-- Floating Pro Upgrade Button (Free users only) -->
+    <button class="fab-btn pro-fab hidden" id="pro-fab" onclick="switchDashboardView('subscription')">
+        👑
+    </button>
+    </section>
+    </div>
+
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
